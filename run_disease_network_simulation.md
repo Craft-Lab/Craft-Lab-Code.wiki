@@ -60,3 +60,18 @@ individuals always leave the class in the following timestep.
 
 ## Author(s):
 Matthew J. Michalska-Smith
+
+## Examples:
+``` r
+contact_network <- play_erdos_renyi(50, 0.4, directed=FALSE)
+timeseries <- run_disease_network_simulation(50, contact_network, "SIR", beta=0.1, gamma=0.1)
+ggplot(timeseries) +
+  aes(x=time, y=n, colour=status) +
+  geom_line(size=1) +
+  scale_colour_brewer(palette="Dark2") +
+  theme_bw()
+```
+
+![](https://i.imgur.com/ymnebmL.png)
+
+<sup>Created on 2020-03-04 by the [reprex package](https://reprex.tidyverse.org) (v0.3.0)</sup>
